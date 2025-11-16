@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.graphics.Color;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,12 +17,17 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.github.mikephil.charting.charts.LineChart;
+import com.github.mikephil.charting.data.Entry;
+import com.github.mikephil.charting.data.LineData;
+import com.github.mikephil.charting.data.LineDataSet;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -35,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
     private WeightHistoryAdapter weightHistoryAdapter;
     private TextView lastWeightValue;
     private TextView lastWeightDate;
+    private LineChart weightTrendChart;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
         Button notificationsButton = findViewById(R.id.notificationsButton);
         Button refreshButton = findViewById(R.id.refreshButton);
         ImageButton settingsButton = findViewById(R.id.settingsButton);
+        weightTrendChart = findViewById(R.id.chartWeightTrend);
 
         // Set up weight history RecyclerView
         weightHistoryRecyclerView = findViewById(R.id.weightHistoryRecyclerView);
@@ -85,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Load weight history
         loadWeightEntries();
+        loadWeightTrendChart();
 
         // Set up save weight button
         saveWeightButton.setOnClickListener(new View.OnClickListener() {
@@ -99,6 +108,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 loadWeightEntries();
+                loadWeightTrendChart();
                 Toast.makeText(MainActivity.this, "Data refreshed", Toast.LENGTH_SHORT).show();
             }
         });
@@ -144,6 +154,54 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    // Load and display weight chart
+    private void loadWeightTrendChart() {
+        List<WeightEntry> weightData = databaseHelper.getUserWeightEntries(userId);
+
+        List<Entry> entries = new ArrayList<>();
+
+        // Descending loop for proper chart formatting
+        for (int i = weightData.size() - 1; i >= 0; i--) {
+            WeightEntry entry = weightData.get(i);
+
+            int j = weightData.size() - 1 - i;
+            entries.add(new Entry(j, entry.getWeight()));
+        }
+
+        if (entries.isEmpty()) {
+            weightTrendChart.clear();
+            weightTrendChart.setNoDataText("No weight data available to display chart.");
+            weightTrendChart.invalidate();
+            return;
+        }
+
+        LineDataSet dataSet = new LineDataSet(entries, "Weight");
+
+        // Customize the line for better visibility
+        dataSet.setColor(Color.parseColor("#42A5F5")); // Use baby_blue_primary equivalent
+        dataSet.setLineWidth(3f);
+        dataSet.setDrawCircles(true);
+        dataSet.setCircleColor(Color.parseColor("#1565C0")); // Darker blue for circles
+        dataSet.setCircleRadius(4f);
+        dataSet.setDrawValues(false); // Optionally hide the value labels on points
+
+        LineData lineData = new LineData(dataSet);
+
+        weightTrendChart.setData(lineData);
+
+        // Further chart customization (optional, but good practice)
+        weightTrendChart.getDescription().setEnabled(false);
+        weightTrendChart.getLegend().setEnabled(false);
+        weightTrendChart.getXAxis().setDrawLabels(false); // Hide default x-axis labels
+        weightTrendChart.getAxisRight().setEnabled(false); // Hide right y-axis
+
+        // Animation for visual appeal
+        weightTrendChart.animateX(1000);
+
+        // Refresh the chart
+        weightTrendChart.invalidate();
+    }
+
     private void saveWeightEntry() {
         String weightStr = weightEditText.getText().toString().trim();
         String dateStr = dateEditText.getText().toString().trim();
@@ -178,8 +236,9 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Weight entry saved", Toast.LENGTH_SHORT).show();
             weightEditText.setText("");
 
-            // Refresh the history
+            // Refresh the history and chart
             loadWeightEntries();
+            loadWeightTrendChart();
         } else {
             Toast.makeText(this, "Failed to save weight entry", Toast.LENGTH_SHORT).show();
         }

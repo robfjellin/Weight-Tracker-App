@@ -192,7 +192,10 @@
             app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/addWeightCard"  app:layout_constraintBottom_toTopOf="@+id/weightTrendCard">  <androidx.constraintlayout.widget.ConstraintLayout
+            app:layout_constraintTop_toBottomOf="@+id/addWeightCard"
+            app:layout_constraintBottom_toTopOf="@+id/weightTrendCard">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:padding="16dp">
@@ -275,7 +278,8 @@
             app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/weightHistoryCard"  app:layout_constraintBottom_toTopOf="@+id/buttonLayout">
+            app:layout_constraintTop_toBottomOf="@+id/weightHistoryCard"
+            app:layout_constraintBottom_toTopOf="@+id/buttonLayout">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
