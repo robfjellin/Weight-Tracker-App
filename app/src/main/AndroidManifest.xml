@@ -18,6 +18,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WeightTracker">
         <activity
+            android:name=".WeightLineChartActivity"
+            android:exported="false" />
+        <activity
             android:name=".weight_history_item"
             android:exported="false" />
         <activity
