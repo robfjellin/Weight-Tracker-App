@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="baby_blue_light">#A5D8FF</color>
+    <color name="baby_blue_primary">#7ABFFF</color>
+    <color name="baby_blue_dark">#4A9CFF</color>
+    <color name="baby_blue_accent">#BFE3FF</color>
+    <color name="baby_blue_accent_dark">#89C6FF</color>
+    <color name="light_gray">#FFF5F5F5</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
