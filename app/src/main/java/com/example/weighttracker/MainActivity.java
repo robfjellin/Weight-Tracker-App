@@ -189,15 +189,6 @@ public class MainActivity extends AppCompatActivity {
 
         weightTrendChart.setData(lineData);
 
-        // Further chart customization (optional, but good practice)
-        weightTrendChart.getDescription().setEnabled(false);
-        weightTrendChart.getLegend().setEnabled(false);
-        weightTrendChart.getXAxis().setDrawLabels(false); // Hide default x-axis labels
-        weightTrendChart.getAxisRight().setEnabled(false); // Hide right y-axis
-
-        // Animation for visual appeal
-        weightTrendChart.animateX(1000);
-
         // Refresh the chart
         weightTrendChart.invalidate();
     }
