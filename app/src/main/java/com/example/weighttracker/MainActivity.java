@@ -178,12 +178,12 @@ public class MainActivity extends AppCompatActivity {
         LineDataSet dataSet = new LineDataSet(entries, "Weight");
 
         // Customize the line for better visibility
-        dataSet.setColor(Color.parseColor("#42A5F5")); // Use baby_blue_primary equivalent
+        dataSet.setColor(Color.parseColor("#42A5F5"));
         dataSet.setLineWidth(3f);
         dataSet.setDrawCircles(true);
-        dataSet.setCircleColor(Color.parseColor("#1565C0")); // Darker blue for circles
+        dataSet.setCircleColor(Color.parseColor("#1565C0"));
         dataSet.setCircleRadius(4f);
-        dataSet.setDrawValues(false); // Optionally hide the value labels on points
+        dataSet.setDrawValues(false);
 
         LineData lineData = new LineData(dataSet);
 
