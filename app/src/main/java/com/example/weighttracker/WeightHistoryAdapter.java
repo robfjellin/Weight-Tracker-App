@@ -35,6 +35,7 @@ public class WeightHistoryAdapter extends RecyclerView.Adapter<WeightHistoryAdap
         this.databaseHelper = new DatabaseHelper(context);
     }
 
+    // Sort by date
     public void sortByDate() {
         if (currentSortField == SortField.DATE) {
             // Change order if already sorting by date
@@ -55,9 +56,42 @@ public class WeightHistoryAdapter extends RecyclerView.Adapter<WeightHistoryAdap
         notifyDataSetChanged();
     }
 
+    // Sort by weight
+    public void sortByWeight() {
+        if (currentSortField == SortField.WEIGHT) {
+            // Change order if already sorting by weight
+            currentSortOrder = (currentSortOrder == SortOrder.ASCENDING)
+                    ? SortOrder.DESCENDING
+                    : SortOrder.ASCENDING;
+        } else {
+            // Default to sorting by descending weight when first sorting by weight
+            currentSortField = SortField.WEIGHT;
+            currentSortOrder = SortOrder.DESCENDING;
+        }
+
+        Collections.sort(weightEntries, (entry1, entry2) -> {
+            int comparison = Double.compare(entry1.getWeight(), entry2.getWeight());
+            return currentSortOrder == SortOrder.ASCENDING ? comparison : -comparison;
+        });
+
+        notifyDataSetChanged();
+    }
+
+    // Get current sort field
+    public SortField getCurrentSortField() {
+        return currentSortField;
+    }
+
+    // Get current sort order
+    public SortOrder getCurrentSortOrder() {
+        return currentSortOrder;
+    }
+
     // Set the weight entries data
     public void setWeightEntries(List<WeightEntry> entries) {
         weightEntries = entries;
+        // Reset sort when new data is loaded
+        currentSortField = SortField.NONE;
         notifyDataSetChanged();
     }
 

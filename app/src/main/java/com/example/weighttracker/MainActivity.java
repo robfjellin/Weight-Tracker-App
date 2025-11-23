@@ -43,6 +43,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView lastWeightDate;
     private LineChart weightTrendChart;
 
+    // Header TextViews for sorting
+    private TextView dateHeader;
+    private TextView weightHeader;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -80,6 +84,10 @@ public class MainActivity extends AppCompatActivity {
         Button refreshButton = findViewById(R.id.refreshButton);
         ImageButton settingsButton = findViewById(R.id.settingsButton);
         weightTrendChart = findViewById(R.id.chartWeightTrend);
+
+        // Initialize TextViews for sorting
+        dateHeader = findViewById(R.id.dateHeader);
+        weightHeader = findViewById(R.id.weightHeader);
 
         // Set up weight history RecyclerView
         weightHistoryRecyclerView = findViewById(R.id.weightHistoryRecyclerView);
@@ -132,6 +140,24 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("USER_EMAIL", userEmail);
                 startActivity(intent);
+            }
+        });
+
+        // Set up date header click listener for sorting
+        dateHeader.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                weightHistoryAdapter.sortByDate();
+                updateHeaderIndicators();
+            }
+        });
+
+        // Set up weight header click listener for sorting
+        weightHeader.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                weightHistoryAdapter.sortByWeight();
+                updateHeaderIndicators();
             }
         });
     }
@@ -233,5 +259,35 @@ public class MainActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, "Failed to save weight entry", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    // Update header indicators to show current ascending/descending
+    private void updateHeaderIndicators() {
+        // Reset headers to default text
+        String dateText = "Date";
+        String weightText = "Weight";
+
+        // Get current sort field and order
+        WeightHistoryAdapter.SortField sortField = weightHistoryAdapter.getCurrentSortField();
+        WeightHistoryAdapter.SortOrder sortOrder = weightHistoryAdapter.getCurrentSortOrder();
+
+        // Add indicator based on current sort
+        if (sortField == WeightHistoryAdapter.SortField.DATE) {
+            if (sortOrder == WeightHistoryAdapter.SortOrder.ASCENDING) {
+                dateText = "Date ▲";
+            } else {
+                dateText = "Date ▼";
+            }
+        } else if (sortField == WeightHistoryAdapter.SortField.WEIGHT) {
+            if (sortOrder == WeightHistoryAdapter.SortOrder.ASCENDING) {
+                weightText = "Weight ▲";
+            } else {
+                weightText = "Weight ▼";
+            }
+        }
+
+        // Update the header text views
+        dateHeader.setText(dateText);
+        weightHeader.setText(weightText);
     }
 }
