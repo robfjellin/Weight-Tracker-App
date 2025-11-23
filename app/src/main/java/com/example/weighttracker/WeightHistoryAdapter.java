@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -22,10 +23,36 @@ public class WeightHistoryAdapter extends RecyclerView.Adapter<WeightHistoryAdap
     private Context context;
     private DatabaseHelper databaseHelper;
 
+    // Sort tracking
+    public enum SortField {DATE, WEIGHT, NONE}
+    public enum SortOrder {ASCENDING, DESCENDING}
+    private SortField currentSortField = SortField.NONE;
+    private SortOrder currentSortOrder = SortOrder.DESCENDING;
+
     // Constructor
     public WeightHistoryAdapter(Context context) {
         this.context = context;
         this.databaseHelper = new DatabaseHelper(context);
+    }
+
+    public void sortByDate() {
+        if (currentSortField == SortField.DATE) {
+            // Change order if already sorting by date
+            currentSortOrder = (currentSortOrder == SortOrder.ASCENDING)
+                    ? SortOrder.DESCENDING
+                    : SortOrder.ASCENDING;
+        } else {
+            // Default to sorting by descending date when first sorting by date
+            currentSortField = SortField.DATE;
+            currentSortOrder = SortOrder.DESCENDING;
+        }
+
+        Collections.sort(weightEntries, (entry1, entry2) -> {
+            int comparison = entry1.getDate().compareTo(entry2.getDate());
+            return currentSortOrder == SortOrder.ASCENDING ? comparison : -comparison;
+        });
+
+        notifyDataSetChanged();
     }
 
     // Set the weight entries data
