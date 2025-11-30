@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
 
     private TextInputEditText weightEditText;
     private TextInputEditText dateEditText;
+    private TextInputEditText notesEditText;
     private RecyclerView weightHistoryRecyclerView;
     private WeightHistoryAdapter weightHistoryAdapter;
     private TextView lastWeightValue;
@@ -79,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
         lastWeightDate = findViewById(R.id.lastWeightDate);
         weightEditText = findViewById(R.id.weightEditText);
         dateEditText = findViewById(R.id.dateEditText);
+        notesEditText = findViewById(R.id.notesEditText);
         Button saveWeightButton = findViewById(R.id.saveWeightButton);
         Button notificationsButton = findViewById(R.id.notificationsButton);
         Button refreshButton = findViewById(R.id.refreshButton);
@@ -222,6 +224,7 @@ public class MainActivity extends AppCompatActivity {
     private void saveWeightEntry() {
         String weightStr = weightEditText.getText().toString().trim();
         String dateStr = dateEditText.getText().toString().trim();
+        String notes = notesEditText.getText().toString().trim();
 
         if (weightStr.isEmpty()) {
             Toast.makeText(this, "Please enter weight", Toast.LENGTH_SHORT).show();
@@ -247,11 +250,12 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // Update DB
-        long result = databaseHelper.addWeightEntry(userId, weight, date);
+        long result = databaseHelper.addWeightEntry(userId, weight, date, notes);
 
         if (result > 0) {
             Toast.makeText(this, "Weight entry saved", Toast.LENGTH_SHORT).show();
             weightEditText.setText("");
+            notesEditText.setText("");
 
             // Refresh the history and chart
             loadWeightEntries();

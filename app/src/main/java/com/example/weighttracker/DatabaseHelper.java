@@ -16,7 +16,7 @@ import java.util.Locale;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "weighttracker.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     // User table
     private static final String TABLE_USERS = "users";
@@ -30,6 +30,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_ENTRY_USER_ID = "user_id";
     private static final String COLUMN_ENTRY_WEIGHT = "weight";
     private static final String COLUMN_ENTRY_DATE = "date";
+    private static final String COLUMN_ENTRY_NOTES = "notes";
 
     // Date formatter for storing and retrieving dates
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
@@ -45,7 +46,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             + COLUMN_ENTRY_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
             + COLUMN_ENTRY_USER_ID + " INTEGER,"
             + COLUMN_ENTRY_WEIGHT + " REAL,"
-            + COLUMN_ENTRY_DATE + " TEXT"
+            + COLUMN_ENTRY_DATE + " TEXT,"
+            + COLUMN_ENTRY_NOTES + " TEXT"
             + ")";
 
     public DatabaseHelper(Context context) {
@@ -61,12 +63,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Drop older tables if existed
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_WEIGHT_ENTRIES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-
-        // Create tables again
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + TABLE_WEIGHT_ENTRIES + " ADD COLUMN " + COLUMN_ENTRY_NOTES + " TEXT");
+        }
     }
 
     // User related operations
@@ -134,13 +133,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // Weight entries operations
-    public long addWeightEntry(int userId, float weight, Date date) {
+    public long addWeightEntry(int userId, float weight, Date date, String notes) {
         SQLiteDatabase db = this.getWritableDatabase();
 
         ContentValues values = new ContentValues();
         values.put(COLUMN_ENTRY_USER_ID, userId);
         values.put(COLUMN_ENTRY_WEIGHT, weight);
         values.put(COLUMN_ENTRY_DATE, dateFormat.format(date));
+        values.put(COLUMN_ENTRY_NOTES, notes);
 
         // Insert row
         long id = db.insert(TABLE_WEIGHT_ENTRIES, null, values);
@@ -176,6 +176,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         e.printStackTrace();
                     }
 
+                    // Get notes
+                    String notes = cursor.getString(4);
+                    entry.setNotes(notes != null ? notes : "");
+
                     entries.add(entry);
                 } while (cursor.moveToNext());
             }
@@ -194,5 +198,67 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
 
         return result > 0;
+    }
+
+    // Update weight entry notes
+    public boolean updateWeightEntryNotes(int entryId, String notes) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_ENTRY_NOTES, notes);
+
+        int result = db.update(TABLE_WEIGHT_ENTRIES, values,
+                COLUMN_ENTRY_ID + " = ?",
+                new String[]{String.valueOf(entryId)});
+        db.close();
+
+        return result > 0;
+    }
+
+    // Update entire weight entry
+    public boolean updateWeightEntry(int entryId, float weight, Date date, String notes) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_ENTRY_WEIGHT, weight);
+        values.put(COLUMN_ENTRY_DATE, dateFormat.format(date));
+        values.put(COLUMN_ENTRY_NOTES, notes);
+
+        int result = db.update(TABLE_WEIGHT_ENTRIES, values,
+                COLUMN_ENTRY_ID + " = ?",
+                new String[]{String.valueOf(entryId)});
+        db.close();
+
+        return result > 0;
+    }
+
+    // Get notes for a specific entry
+    public String getEntryNotes(int entryId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        String notes = "";
+
+        String[] columns = {COLUMN_ENTRY_NOTES};
+        String selection = COLUMN_ENTRY_ID + " = ?";
+        String[] selectionArgs = {String.valueOf(entryId)};
+
+        Cursor cursor = db.query(
+                TABLE_WEIGHT_ENTRIES,
+                columns,
+                selection,
+                selectionArgs,
+                null,
+                null,
+                null);
+
+        if (cursor.moveToFirst()) {
+            notes = cursor.getString(0);
+            if (notes == null) {
+                notes = "";
+            }
+        }
+        cursor.close();
+        db.close();
+
+        return notes;
     }
 }

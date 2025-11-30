@@ -171,6 +171,30 @@
                         android:inputType="none" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- NEW: Notes Input Field -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/notesInputLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="Notes (optional)"
+                    app:boxStrokeColor="@color/baby_blue_primary"
+                    app:hintTextColor="@color/baby_blue_primary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dateInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/notesEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine"
+                        android:lines="3"
+                        android:maxLines="5"
+                        android:gravity="top|start"
+                        android:scrollbars="vertical" />
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <Button
                     android:id="@+id/saveWeightButton"
                     android:layout_width="match_parent"
@@ -180,14 +204,15 @@
                     android:backgroundTint="@color/baby_blue_primary"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/dateInputLayout" />
+                    app:layout_constraintTop_toBottomOf="@+id/notesInputLayout" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
             android:id="@+id/weightHistoryCard"
             android:layout_width="0dp"
-            android:layout_height="300dp"  android:layout_margin="16dp"
+            android:layout_height="300dp"
+            android:layout_margin="16dp"
             app:cardCornerRadius="8dp"
             app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -196,83 +221,83 @@
             app:layout_constraintBottom_toTopOf="@+id/weightTrendCard">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="16dp">
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/historyTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Weight History"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
-                android:textColor="@color/black"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@+id/historyTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Weight History"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/dateHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@color/baby_blue_primary"
-                android:padding="8dp"
-                android:text="Date"
-                android:textAlignment="center"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:layout_constraintEnd_toStartOf="@+id/weightHeader"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/historyTitle"
-                app:layout_constraintWidth_percent="0.4" />
+                <TextView
+                    android:id="@+id/dateHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/baby_blue_primary"
+                    android:padding="8dp"
+                    android:text="Date"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:layout_constraintEnd_toStartOf="@+id/weightHeader"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/historyTitle"
+                    app:layout_constraintWidth_percent="0.4" />
 
-            <TextView
-                android:id="@+id/weightHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@color/baby_blue_primary"
-                android:padding="8dp"
-                android:text="Weight"
-                android:textAlignment="center"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:layout_constraintEnd_toStartOf="@+id/actionsHeader"
-                app:layout_constraintStart_toEndOf="@+id/dateHeader"
-                app:layout_constraintTop_toTopOf="@+id/dateHeader"
-                app:layout_constraintWidth_percent="0.4" />
+                <TextView
+                    android:id="@+id/weightHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@color/baby_blue_primary"
+                    android:padding="8dp"
+                    android:text="Weight"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:layout_constraintEnd_toStartOf="@+id/actionsHeader"
+                    app:layout_constraintStart_toEndOf="@+id/dateHeader"
+                    app:layout_constraintTop_toTopOf="@+id/dateHeader"
+                    app:layout_constraintWidth_percent="0.4" />
 
-            <TextView
-                android:id="@+id/actionsHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@color/baby_blue_primary"
-                android:padding="8dp"
-                android:text="Actions"
-                android:textAlignment="center"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/weightHeader"
-                app:layout_constraintTop_toTopOf="@+id/dateHeader"
-                app:layout_constraintWidth_percent="0.2" />
+                <TextView
+                    android:id="@+id/actionsHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@color/baby_blue_primary"
+                    android:padding="8dp"
+                    android:text="Actions"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/weightHeader"
+                    app:layout_constraintTop_toTopOf="@+id/dateHeader"
+                    app:layout_constraintWidth_percent="0.2" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/weightHistoryRecyclerView"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_marginTop="1dp"
-                android:contentDescription="Weight history list displaying dates and weights"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/dateHeader" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/weightHistoryRecyclerView"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="1dp"
+                    android:contentDescription="Weight history list displaying dates and weights"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dateHeader" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView

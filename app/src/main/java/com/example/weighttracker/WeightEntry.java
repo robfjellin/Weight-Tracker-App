@@ -7,8 +7,10 @@ public class WeightEntry {
     private int userId;
     private float weight;
     private Date date;
+    private String notes;
 
     public WeightEntry() {
+        this.notes = "";
     }
 
     public int getId() {
@@ -41,5 +43,17 @@ public class WeightEntry {
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public String getNotes() {
+        return notes != null ? notes : "";
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes != null ? notes : "";
+    }
+
+    public boolean hasNotes() {
+        return notes != null && !notes.trim().isEmpty();
     }
 }

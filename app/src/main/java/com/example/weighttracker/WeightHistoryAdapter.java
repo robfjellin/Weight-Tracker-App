@@ -121,6 +121,14 @@ public class WeightHistoryAdapter extends RecyclerView.Adapter<WeightHistoryAdap
         // Set the weight text with one decimal place
         holder.weightTextView.setText(String.format("%.1f lbs", entry.getWeight()));
 
+        // Show notes if they exist
+        if (entry.hasNotes()) {
+            holder.notesTextView.setText("Notes: " + entry.getNotes());
+            holder.notesTextView.setVisibility(View.VISIBLE);
+        } else {
+            holder.notesTextView.setVisibility(View.GONE);
+        }
+
         // Make the rows alternate colors
         if (position % 2 == 0) {
             // Even rows are white
@@ -179,13 +187,15 @@ public class WeightHistoryAdapter extends RecyclerView.Adapter<WeightHistoryAdap
     public static class ViewHolder extends RecyclerView.ViewHolder {
         public TextView dateTextView;
         public TextView weightTextView;
-        public ImageButton deleteButton;  // Changed from Button to ImageButton to match layout
+        public TextView notesTextView;
+        public ImageButton deleteButton;
 
         public ViewHolder(View view) {
             super(view);
             // Find all our views
             dateTextView = view.findViewById(R.id.dateTextView);
             weightTextView = view.findViewById(R.id.weightTextView);
+            notesTextView = view.findViewById(R.id.notesTextView);
             deleteButton = view.findViewById(R.id.deleteButton);
         }
     }
